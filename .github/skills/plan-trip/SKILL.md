@@ -1,15 +1,19 @@
 ---
 name: plan-trip
-description: Plan, revise, or turn a trip into the canonical structured itinerary and map. Use for prompts such as "plan my trip", "turn this trip into an itinerary", "update my itinerary", or requests to organize booked travel into a day-by-day plan.
+description: Plan or revise a canonical structured itinerary and map, or generate and refresh an itinerary-based pre-trip guide. Use for prompts such as "plan my trip", "update my itinerary", "make a pre-trip guide", "what should I pack for this trip", or requests for trip preparation, local customs, and practical precautions.
 license: MIT
-compatibility: Requires Node.js 24, Git, and network access to refresh canonical tooling and research current facts. Canvas preview is optional.
+compatibility: Itinerary materialization requires Node.js 24, Git, and network access to refresh canonical tooling. Guide-only requests require readable trip data and selective current-source research, not tooling or canvas installation. Canvas preview is optional.
 ---
 
 # Plan a trip
 
-Create practical travel plans in any repository, obtain explicit approval, then materialize a validated canonical itinerary. Preview the map when supported.
+Create practical travel plans in any repository, obtain explicit approval, then materialize a validated canonical itinerary. Preview the map when supported. Generate or refresh a separate pre-trip guide only when explicitly requested.
 
-## Non-negotiable workflow
+## Request routing
+
+For a pre-trip guide, packing list, customs, or preparation request, read [references/pre-trip-guide.md](references/pre-trip-guide.md) and follow its guide workflow. A guide-only request must not change itinerary JSON, refresh canonical tooling, run the JSON validator, or open the map. Do not automatically create, offer, or refresh a guide during normal itinerary planning or updates. If both an itinerary and a guide are requested, approve and materialize the itinerary first, then draft the guide from that approved itinerary with its own output approval.
+
+## Non-negotiable itinerary workflow
 
 1. **Understand the request.** If this updates an itinerary, read the entire existing file and the requested change before proposing anything. Separate fixed/booked anchors from preferences and assumptions. Resolve the output path before requesting approval.
 2. **Gather only high-impact gaps.** Ask one focused question at a time when interaction is available. Infer low-risk defaults, state them, and avoid a long questionnaire.

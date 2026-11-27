@@ -52,6 +52,12 @@ npm run validate:itinerary -- "<project-relative-output-path>"
 
 The command uses the exact canonical JSON Schema and semantic validator, enforces the 1 MiB limit and project-contained path rules, prints actionable errors, and exits nonzero on failure. Add `--json` for machine-readable output. See [the skill instructions](.github/skills/plan-trip/SKILL.md) and [workflow examples](.github/skills/plan-trip/references/scenarios.md).
 
+### On-demand pre-trip guide
+
+Ask `plan-trip` to "make a pre-trip guide", "refresh my guide", or "make a packing list for this trip". It reads the entire existing itinerary and creates a separate Markdown readiness companion tailored to activities, destination conditions, baggage/laundry assumptions, and traveler needs. A full guide includes packing and pre-departure checklists, weather context, local etiquette, relevant precautions, and compact arrival and emergency information. Narrow requests stay within the requested scope.
+
+Guide generation and refresh are **explicitly requested**, not automatically created or offered with itinerary updates. The skill follows the target repository's guide-specific output conventions or asks for a Markdown path, then presents the draft and obtains separate approval before writing. Guide-only work does not change itinerary JSON, install or refresh canonical tooling, run the JSON validator, or open a map. Requested refreshes reassess the whole guide while preserving applicable user notes and completed tasks. Current facts have dated sources, and distant trips use seasonal expectations rather than invented forecasts. See [the guide workflow](.github/skills/plan-trip/references/pre-trip-guide.md).
+
 ## Features
 
 - Destination, day, category, and stay-area controls
