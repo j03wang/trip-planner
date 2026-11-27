@@ -33,7 +33,7 @@ Only clone if the checkout does not exist, and check for local changes before up
 node "<skill-directory>/scripts/validate.mjs" "<tooling-checkout>" "<project-relative-output-path>"
 ```
 
-The wrapper fetches `origin/main` and refuses to validate if the checkout fell behind during planning. Refresh the checkout and recheck the contract before continuing, so the final document is never silently validated against a different version. It validates paths against the **target** repository and uses the same checkout for optional static map export when the target repository does not have the canvas. Do not copy the checkout into the target repository or assume a canvas exists there.
+The wrapper fetches `origin/main` and refuses to validate if the checkout fell behind during planning. Refresh the checkout and recheck the contract before continuing, so the final document is never silently validated against a different version. The tooling path must identify the checkout root; Windows short-path and casing aliases are supported. It validates paths against the **target** repository and uses the same checkout for optional static map export when the target repository does not have the canvas. Do not copy the checkout into the target repository or assume a canvas exists there.
 
 For **new** trip JSON, the skill follows an explicit path or the target repository's output instructions and naming conventions, including `AGENTS.md` templates such as `trips/<trip-id>/itinerary.json`. If neither supplies a path, it asks before approval; updates remain at their existing paths. Alternatively, to configure a default in the GitHub Copilot app, add a `plan-trip` instruction to `.github/github-app.yml` in the target repository (preserve any existing instructions):
 

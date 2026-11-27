@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { promisify } from "node:util";
@@ -26,6 +26,19 @@ test("portable skill validates a nested itinerary from another project", async (
     const result = await execFileAsync(process.execPath, [validator, tooling, itineraryPath], { cwd: project });
     assert.match(result.stdout, /^Valid itinerary: trips\/asia-sample\/itinerary\.json/);
     assert.equal(result.stderr, "");
+
+    const toolingAlias = join(directory, "tooling-alias");
+    await symlink(tooling, toolingAlias, "junction");
+    const aliased = await execFileAsync(process.execPath, [validator, toolingAlias, itineraryPath], { cwd: project });
+    assert.match(aliased.stdout, /^Valid itinerary:/);
+    if (process.platform === "win32") {
+        const caseAlias = await execFileAsync(process.execPath, [validator, tooling.toUpperCase(), itineraryPath], { cwd: project });
+        assert.match(caseAlias.stdout, /^Valid itinerary:/);
+    }
+    await assert.rejects(
+        execFileAsync(process.execPath, [validator, join(tooling, "scripts"), itineraryPath], { cwd: project }),
+        (error) => error.code === 1 && error.stderr.includes("root of its own checkout"),
+    );
 
     const mapOutput = join(directory, "map");
     const exportResult = await execFileAsync(process.execPath, [

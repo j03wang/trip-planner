@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { realpathSync } from "node:fs";
+import { statSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -14,7 +14,10 @@ async function main() {
         encoding: "utf8",
         stdio: ["ignore", "pipe", "pipe"],
     }).trim();
-    if (realpathSync(gitRoot) !== realpathSync(toolingRoot)) {
+    const gitRootStats = statSync(gitRoot, { bigint: true });
+    const toolingRootStats = statSync(toolingRoot, { bigint: true });
+    // Windows short paths and casing aliases can name the same directory.
+    if (gitRootStats.dev !== toolingRootStats.dev || gitRootStats.ino !== toolingRootStats.ino) {
         throw new Error("Tooling directory must be the root of its own checkout.");
     }
     const changes = execFileSync("git", ["-C", toolingRoot, "status", "--porcelain", "--untracked-files=no"], {
